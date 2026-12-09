@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرة نافس+ | مدارس الريان الأهلية العالمية</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+/* ============================================================
+   NAFS+ — Design System
+   ============================================================ */
+:root{
+  --green:#006C35;
+  --green-600:#0B7A45;
+  --green-700:#0A5236;
+  --green-800:#073D2B;
+  --green-900:#04291D;
+  --green-950:#02180F;
+  --emerald:#12795A;
+  --gold:#C09A3E;
+  --gold-2:#E4C983;
+  --gold-3:#F3E5C2;
+  --sand:#EFE6D2;
+  --cream:#FAF6ED;
+  --paper:#FFFDF8;
+  --ink:#0B1A14;
+  --muted:#5C6A62;
+  --line:rgba(6,60,40,.14);
+  --line-2:rgba(6,60,40,.08);
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  background:#020E09;color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,.kufi{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:600}
+b,strong{font-weight:600}
+img{max-width:100%}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 700px at 50% 0%,#0A2A1E 0%,#02100A 70%)}
+#deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;
+  box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden;background:var(--cream)}
+.slide{position:absolute;inset:0;background:var(--cream);overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.22,.8,.24,1);
+  transform:scale(1.012)}
+.slide.on{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.dark{background:var(--green-900);color:#F4EFE3}
+
+/* ---------- texture / ornaments ---------- */
+.slide::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g fill='none' stroke='%23006C35' stroke-opacity='0.14' stroke-width='1'><path d='M70 8 132 70 70 132 8 70Z'/><path d='M28 28h84v84H28z'/><circle cx='70' cy='70' r='8'/><path d='M70 8v20M70 112v20M8 70h20M112 70h20'/></g></svg>");
+  background-size:140px 140px;
+}
+.slide.dark::before{opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g fill='none' stroke='%23E4C983' stroke-opacity='0.10' stroke-width='1'><path d='M70 8 132 70 70 132 8 70Z'/><path d='M28 28h84v84H28z'/><circle cx='70' cy='70' r='8'/></g></svg>");}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+
+/* ---------- slide chrome ---------- */
+.pad{position:absolute;inset:0;padding:26px 52px 0;display:flex;flex-direction:column}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.slide.dark .s-top{border-bottom-color:rgba(228,201,131,.22)}
+.brandline{display:flex;align-items:center;gap:11px}
+.brandline .crest{width:34px;height:34px;flex:none}
+.brandline .school-mark{height:30px;width:auto;mix-blend-mode:multiply}
+.slide.dark .brandline .school-mark{mix-blend-mode:normal;background:#fff;border-radius:5px;padding:2px 4px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt .ar{font-size:11.5px;font-weight:600;color:var(--green-800);letter-spacing:.1px}
+.brand-txt .en{font-size:6.6px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.slide.dark .brand-txt .ar{color:#F4EFE3}
+.slide.dark .brand-txt .en{color:rgba(244,239,227,.55)}
+.official{display:flex;align-items:center;gap:12px}
+.gov-plate{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;
+  padding:4px 9px;border:1px solid rgba(6,60,40,.07);box-shadow:0 1px 2px rgba(4,41,29,.05)}
+.official img.emblem{height:26px;width:auto}
+.official img.moe{height:24px;width:auto}
+.s-chip{position:absolute;left:50%;top:2px;transform:translateX(-50%);
+  font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:500;
+  padding:3px 12px;border:1px solid var(--line);border-radius:100px;background:rgba(255,253,248,.6)}
+.slide.dark .s-chip{color:rgba(244,239,227,.6);border-color:rgba(228,201,131,.25);background:transparent}
+
+.s-foot{position:absolute;bottom:0;right:0;left:0;height:30px;padding:0 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:9px;letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--line-2);z-index:3}
+.slide.dark .s-foot{color:rgba(244,239,227,.45);border-top-color:rgba(228,201,131,.15)}
+.s-foot .pg{font-family:'Reem Kufi';font-size:11px;color:var(--green-700);letter-spacing:0}
+.slide.dark .s-foot .pg{color:var(--gold-2)}
+
+.s-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
+  justify-content:center;padding:14px 0 34px}
+.s-body.top{justify-content:flex-start;padding-top:22px}
+
+/* ---------- headings ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;
+  letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+.slide.dark .kicker{color:var(--gold-2)}
+.sh{font-size:31px;line-height:1.28;color:var(--green-800);letter-spacing:-.2px;margin-top:6px}
+.slide.dark .sh{color:#F7F2E7}
+.lead{font-size:13.5px;line-height:1.75;color:var(--muted);max-width:78%;margin-top:8px}
+.slide.dark .lead{color:rgba(244,239,227,.72)}
+
+/* ---------- utility ---------- */
+.row{display:flex}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mt-24{margin-top:24px}
+.center{text-align:center}
+.gold{color:var(--gold)}
+.num{font-family:'Reem Kufi';font-variant-numeric:tabular-nums}
+
+/* ---------- cards ---------- */
+.card{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;position:relative;overflow:hidden}
+.card .ic{width:32px;height:32px;color:var(--green);margin-bottom:10px;display:block}
+.card h4{font-size:14.5px;color:var(--green-800);margin-bottom:5px;letter-spacing:0}
+.card p{font-size:11.5px;line-height:1.65;color:var(--muted)}
+.slide.dark .card{background:rgba(255,255,255,.045);border-color:rgba(228,201,131,.18)}
+.slide.dark .card h4{color:#F7F2E7}
+.slide.dark .card p{color:rgba(244,239,227,.66)}
+.slide.dark .card .ic{color:var(--gold-2)}
+
+/* ---------- stat ---------- */
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .v{font-family:'Reem Kufi';font-size:34px;line-height:1.05;color:var(--green-800);
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.stat .v small{font-size:15px;letter-spacing:0;margin-inline-start:2px;color:var(--gold)}
+.stat .l{font-size:10.5px;color:var(--muted);line-height:1.45}
+.slide.dark .stat .v{color:#F7F2E7}
+
+/* ---------- chips ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:500;
+  padding:4px 10px;border-radius:100px;border:1px solid var(--line);color:var(--green-700);
+  background:rgba(0,108,53,.05)}
+.pill.gold{color:#8A6A1C;border-color:rgba(192,154,62,.35);background:rgba(192,154,62,.10)}
+.slide.dark .pill{color:var(--gold-2);border-color:rgba(228,201,131,.3);background:rgba(228,201,131,.08)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+th{font-family:'Reem Kufi';font-weight:500;font-size:10.5px;letter-spacing:.03em;
+  color:var(--green-800);text-align:right;padding:7px 10px;background:rgba(0,108,53,.07);
+  border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{border-radius:0 10px 0 0}
+th:last-child{border-radius:10px 0 0 0}
+td{padding:7px 10px;border-bottom:1px solid var(--line-2);color:var(--ink);vertical-align:middle;line-height:1.45}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(0,108,53,.022)}
+td .mut{color:var(--muted);font-size:10.5px}
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+
+/* ---------- animation ---------- */
+.slide.on .an{animation:rise .62s cubic-bezier(.2,.75,.25,1) both}
+.slide.on .an:nth-child(1){animation-delay:.04s}
+.slide.on .an:nth-child(2){animation-delay:.10s}
+.slide.on .an:nth-child(3){animation-delay:.16s}
+.slide.on .an:nth-child(4){animation-delay:.22s}
+.slide.on .an:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- controls ---------- */
+#ui{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+  gap:10px;z-index:50;background:rgba(2,20,13,.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(228,201,131,.22);border-radius:100px;padding:7px 10px}
+#ui button{appearance:none;border:0;background:transparent;color:#E9DFC6;cursor:pointer;
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;transition:.2s}
+#ui button:hover{background:rgba(228,201,131,.16)}
+#ui .counter{font-family:'Reem Kufi';font-size:11px;color:#E9DFC6;min-width:52px;text-align:center;
+  letter-spacing:.06em;direction:ltr}
+#bar{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-2));z-index:60;transition:width .4s}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;height:auto}
+  #viewport{position:static;display:block;overflow:visible;background:none}
+  #deck{width:1280px;height:auto;position:static;transform:none!important;box-shadow:none;overflow:visible}
+  #ui,#bar{display:none!important}
+  .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1!important;
+    visibility:visible!important;transform:none!important;display:block!important;
+    break-after:page;page-break-after:always;break-inside:avoid}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide.on .an{animation:none!important}
+  .an{opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SYMBOL LIBRARY ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#04301F"/>
+    <circle cx="50" cy="50" r="45.2" fill="none" stroke="#C09A3E" stroke-width="1.1" opacity=".85"/>
+    <circle cx="50" cy="50" r="41.6" fill="none" stroke="#C09A3E" stroke-width=".5" opacity=".4"/>
+    <path d="M29 78V50.5c0-13.4 9.1-21.3 21-26.2 11.9 4.9 21 12.8 21 26.2V78Z" fill="#F3E9D2"/>
+    <path d="M50 73V50" stroke="#0A5236" stroke-width="4.6" stroke-linecap="round"/>
+    <g stroke="#0A5236" stroke-width="4.2" stroke-linecap="round" fill="none">
+      <path d="M50 53c-6.6-.4-11.6-3.6-14.4-8.6"/>
+      <path d="M50 53c6.6-.4 11.6-3.6 14.4-8.6"/>
+      <path d="M50 51c-4.4-3.2-6.6-7.4-6.4-12.4"/>
+      <path d="M50 51c4.4-3.2 6.6-7.4 6.4-12.4"/>
+      <path d="M50 50V38"/>
+    </g>
+    <path d="M33 78h34" stroke="#C09A3E" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="mark" viewBox="0 0 100 100">
+    <g fill="none" stroke="#C09A3E" stroke-linecap="round">
+      <path d="M50 12a38 38 0 1 0 38 38" stroke-width="4" opacity=".95"/>
+      <path d="M50 26a24 24 0 1 0 24 24" stroke-width="3" opacity=".55"/>
+    </g>
+    <circle cx="50" cy="50" r="6" fill="#C09A3E"/>
+    <path d="M34 66 66 34" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 32h16v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="12" width="3.4" height="6"/><rect x="10.3" y="8" width="3.4" height="10"/><rect x="15.6" y="4" width="3.4" height="14"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5 7.6 4.4 4 4.6v13c3.6-.2 6.2.4 8 1.9 1.8-1.5 4.4-2.1 8-1.9v-13c-3.6-.2-6.2.4-8 1.9Z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.1 2.6-5.4 6-5.4s6 2.3 6 5.4"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 6.2"/><path d="M17 14.8c2.4.4 4 2.4 4 5"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6.2c0 4.6-3.3 8.1-8 9.3-4.7-1.2-8-4.7-8-9.3V6l8-3.5Z"/><path d="m8.7 12 2.4 2.4 4.3-4.6"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="16" rx="2.4"/><path d="M3.2 10h17.6M8 2.8V6M16 2.8V6"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.7l-5.8 3.1 1.1-6.5L2.6 9.7l6.5-1Z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.5 5.5L20 6.5"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M9 4h11v11"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="ic-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19h5.1a3 3 0 0 0 0-6H9.5a3 3 0 0 1 0-6h6.1"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.4" height="7.4" rx="1.4"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.4"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.4"/><rect x="13.6" y="13.6" width="7.4" height="7.4" rx="1.4"/></symbol>
+</svg>
+
+<div id="viewport"><div id="deck">
+<!-- ================= 01 · COVER ================= -->
+<section class="slide dark cover">
+  <div class="cov-glow g1"></div>
+  <div class="cov-glow g2"></div>
+  <div class="cov-rings"></div>
+  <div class="cov-top">
+    <div class="cov-brand">
+      <div class="cov-school-plate"><img src="assets/logos/school-mark.png" alt="شعار مدارس الريان الأهلية العالمية"></div>
+      <div class="cov-brand-txt">
+        <span class="ar">مدارس الريان الأهلية العالمية</span>
+        <span class="en">AL RAYAN INTERNATIONAL PRIVATE SCHOOLS</span>
+        <span class="city">المدينة المنورة · بنين</span>
+      </div>
+    </div>
+    <div class="cov-gov">
+      <div class="gov-plate big">
+        <img class="emblem" src="assets/logos/emblem-sa.svg" alt="شعار المملكة العربية السعودية">
+        <img class="moe" src="assets/logos/moe.svg" alt="شعار وزارة التعليم">
+      </div>
+    </div>
+  </div>
+
+  <div class="cov-main">
+    <div class="cov-kicker an"><span class="dot"></span> مبادرة تطويرية معتمدة · العام الدراسي 1448هـ / 2026م</div>
+    <div class="cov-lockup an">
+      <svg class="cov-mark"><use href="#mark"/></svg>
+      <h1 class="cov-title">نافس<span class="plus">+</span></h1>
+    </div>
+    <div class="cov-rule an"></div>
+    <div class="cov-sub an">برنامج متكامل لرفع نواتج التعلّم والتحصيل الدراسي</div>
+    <div class="cov-desc an">الرياضيات · العلوم · القراءة &nbsp;|&nbsp; الصف الثالث المتوسط وما قبله من الصفوف المستهدفة</div>
+    <div class="cov-slogan an">« من الإتقان… إلى التصدّر »</div>
+  </div>
+
+  <div class="cov-meta">
+    <div><span class="k">المادة المحورية</span><span class="v">الرياضيات — أنظمة المعادلات الخطية</span></div>
+    <div><span class="k">الفئة المستهدفة</span><span class="v">الصف الثالث المتوسط · 3 صفوف</span></div>
+    <div><span class="k">مدة التنفيذ</span><span class="v">16 أسبوعًا · 4 مراحل</span></div>
+    <div><span class="k">الاعتماد</span><span class="v">قائد المدرسة · المشرف التربوي</span></div>
+  </div>
+</section>
+
+<!-- ================= 02 · AGENDA ================= -->
+<section class="slide" data-chrome data-sec="محتويات الوثيقة">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">خريطة الوثيقة</span>
+        <h2 class="sh">ستة أقسام… مسار واحد</h2>
+        <p class="lead">من تشخيص الواقع إلى قياس الأثر: وثيقة تنفيذية واحدة تربط المنهج بالقياس الوطني، وتترجمها إلى إجراءات أسبوعية قابلة للتوثيق.</p>
+      </div>
+
+      <div class="grid g3 mt-20 an" style="gap:12px">
+        <div class="ag">
+          <span class="ag-n">01</span>
+          <h4>التحدي والفرصة</h4>
+          <p>لماذا نافس الآن؟ قراءة في المؤشر الوطني وبياناتنا الداخلية.</p>
+        </div>
+        <div class="ag">
+          <span class="ag-n">02</span>
+          <h4>الهوية والرؤية</h4>
+          <p>الشعار، الشعار اللفظي، الرؤية والرسالة والقيم.</p>
+        </div>
+        <div class="ag">
+          <span class="ag-n">03</span>
+          <h4>الأهداف والمؤشرات</h4>
+          <p>خمسة أهداف ذكية ونظام قياس واضح للأثر.</p>
+        </div>
+        <div class="ag">
+          <span class="ag-n">04</span>
+          <h4>نموذج التشغيل</h4>
+          <p>خمسة محاور: تشخيص، تدريس، تدريب، محاكاة، تحفيز.</p>
+        </div>
+        <div class="ag">
+          <span class="ag-n">05</span>
+          <h4>الخطة والموارد</h4>
+          <p>جدول زمني 16 أسبوعًا، ميزانية تقديرية، وأدوار.</p>
+        </div>
+        <div class="ag">
+          <span class="ag-n">06</span>
+          <h4>الحوكمة والأثر</h4>
+          <p>إدارة المخاطر، التوثيق، والاستدامة بعد العام.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 · WHY NOW ================= -->
+<section class="slide" data-chrome data-sec="01 · التحدي والفرصة">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">لماذا الآن</span>
+        <h2 class="sh">«نافس» ليس اختبارًا عابرًا… إنه مرآة المدرسة</h2>
+        <p class="lead">اختبارات وطنية سنوية تنفّذها هيئة تقويم التعليم والتدريب بالتكامل مع وزارة التعليم، لقياس تحصيل الطلبة في المواد الأساسية، وتقديم قراءة موضوعية لجودة مخرجات كل مدرسة.</p>
+      </div>
+
+      <div class="grid g4 mt-20 an" style="gap:12px">
+        <div class="card">
+          <svg class="ic"><use href="#ic-grid"/></svg>
+          <h4>3 صفوف مستهدفة</h4>
+          <p>الثالث الابتدائي، السادس الابتدائي، والثالث المتوسط — وهو صفّنا المحوري هذا العام.</p>
+        </div>
+        <div class="card">
+          <svg class="ic"><use href="#ic-book"/></svg>
+          <h4>3 مواد أساسية</h4>
+          <p>القراءة والرياضيات والعلوم، وفق أطر مرجعية معتمدة لنواتج التعلّم.</p>
+        </div>
+        <div class="card">
+          <svg class="ic"><use href="#ic-eye"/></svg>
+          <h4>قياس محايد</h4>
+          <p>لا يؤثر على درجة الطالب ولا على انتقاله؛ بل يقيس جودة تعلّم المدرسة.</p>
+        </div>
+        <div class="card">
+          <svg class="ic"><use href="#ic-chart"/></svg>
+          <h4>بطاقة أداء لكل مدرسة</h4>
+          <p>نتائج تفصيلية للطالب والمدرسة والمكتب وإدارة التعليم، ومؤشر «ترتيب» معلن.</p>
+        </div>
+      </div>
+
+      <div class="insight an">
+        <div class="insight-l">
+          <span class="kicker" style="letter-spacing:.16em">نقطة الانطلاق</span>
+          <p>تقويمنا القبلي لمادة الرياضيات — الثالث المتوسط يكشف أن متوسط التمكن <b>52.6%</b>، وأن الفاقد يتركز في <b>قواعد الإشارات، وعزل المتغير، والتمثيل البياني</b>.</p>
+        </div>
+        <div class="insight-r">
+          <div class="stat"><span class="v num">52.6<small>%</small></span><span class="l">متوسط التمكن قبليًا</span></div>
+          <span class="arrow">←</span>
+          <div class="stat"><span class="v num">85<small>%+</small></span><span class="l">هدف الإتقان بنهاية المبادرة</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 · VISION ================= -->
+<section class="slide dark" data-chrome data-sec="02 · الهوية والرؤية">
+  <div class="glow" style="width:520px;height:520px;background:rgba(192,154,62,.10);top:-180px;left:-120px"></div>
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">البوصلة</span>
+        <h2 class="sh">رؤية تُقاس… لا تُعلَّق على الجدار</h2>
+      </div>
+
+      <div class="grid mt-16 an" style="grid-template-columns:1.08fr .92fr;gap:16px">
+        <div class="vcard">
+          <span class="vquote">”</span>
+          <span class="vlabel">الرؤية</span>
+          <p>أن تكون <b>مدارس الريان الأهلية العالمية</b> ضمن أفضل المدارس في نتائج <b>نافس</b> على مستوى إدارة تعليم المدينة المنورة بحلول 1449هـ، وأن يصبح <b>الإتقان ثقافةً مدرسية</b> لا استثناءً موسميًا.</p>
+        </div>
+        <div class="mcard">
+          <span class="vlabel" style="color:var(--gold-2)">الرسالة</span>
+          <p>قياسٌ دقيق، وتدريسٌ متمايز، وتدريبٌ مكثّف، ومحاكاةٌ واقعية — تُنفَّذ داخل الجدول الدراسي، بمشاركة الأسرة، وبتوثيقٍ رقمي لكل خطوة.</p>
+        </div>
+      </div>
+
+      <div class="values an">
+        <div class="val"><svg><use href="#ic-target"/></svg><span>الإتقان</span><i>لا ننتقل قبل التمكّن</i></div>
+        <div class="val"><svg><use href="#ic-users"/></svg><span>العدالة</span><i>كل طالب يستحق فرصته</i></div>
+        <div class="val"><svg><use href="#ic-chart"/></svg><span>البيانات</span><i>القرار يُبنى على دليل</i></div>
+        <div class="val"><svg><use href="#ic-bolt"/></svg><span>الشغف</span><i>الرياضيات تجربة ممتعة</i></div>
+        <div class="val"><svg><use href="#ic-shield"/></svg><span>الانتماء</span><i>تعلّمٌ يخدم الوطن</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 · IDENTITY ================= -->
+<section class="slide" data-chrome data-sec="02 · الهوية البصرية">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">الهوية</span>
+        <h2 class="sh">شعارٌ يقول الفكرة في لحظة</h2>
+      </div>
+
+      <div class="grid mt-16 an" style="grid-template-columns:.92fr 1.08fr;gap:18px;align-items:stretch">
+        <div class="logo-panel">
+          <div class="lp-pat"></div>
+          <div class="lp-lockup">
+            <svg class="lp-mark"><use href="#mark"/></svg>
+            <div class="lp-word">نافس<span>+</span></div>
+            <div class="lp-tag">« من الإتقان… إلى التصدّر »</div>
+          </div>
+          <div class="lp-foot">
+            <div class="lp-row"><img class="lp-school" src="assets/logos/school-mark.png" alt="شعار المدرسة"><span>مدارس الريان الأهلية العالمية</span></div>
+            <div class="lp-row"><span>تحت مظلة وزارة التعليم — المملكة العربية السعودية</span></div>
+          </div>
+        </div>
+
+        <div class="id-right">
+          <div class="id-block">
+            <h4>فكرة الشعار</h4>
+            <ul class="facts">
+              <li><b>دائرة الهدف:</b> القياس الوطني الدقيق ونقطة الإصابة.</li>
+              <li><b>السهم الصاعد:</b> مسار تصاعدي مستمر خارج حدود الهدف — «نافس +».</li>
+              <li><b>الكوفي الهندسي:</b> أصالة سعودية معاصرة، تُقرأ عند أصغر حجم.</li>
+            </ul>
+          </div>
+          <div class="id-block">
+            <h4>الشعار اللفظي</h4>
+            <div class="slogan-line">
+              <span class="sl-main">« من الإتقان… إلى التصدّر »</span>
+              <span class="sl-sub">وللطلاب: «درجتك في نافس… بصمة في وطنك»</span>
+            </div>
+          </div>
+          <div class="id-block">
+            <h4>قواعد الاستخدام</h4>
+            <div class="rule-row">
+              <span class="pill">مساحة أمان = ارتفاع الشعار</span>
+              <span class="pill">الحد الأدنى 18px رقميًا</span>
+              <span class="pill">لا يُعاد تلوينه أو تشويه نسبه</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 · BRAND BOARD ================= -->
+<section class="slide dark" data-chrome data-sec="02 · لوحة العلامة">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">لوحة العلامة</span>
+        <h2 class="sh">أربع علامات… لغةٌ واحدة</h2>
+        <p class="lead">تُستخدم الرموز الرسمية كما هي دون تعديل، وتُثبَّت في رأس كل وثيقة ومنشور بمقاسات محددة.</p>
+      </div>
+
+      <div class="grid g4 mt-16 an" style="gap:12px">
+        <div class="mark-tile">
+          <div class="mt-visual"><svg><use href="#mark"/></svg></div>
+          <b>شعار المبادرة</b>
+          <i>نافس⁺ — هوية البرنامج</i>
+        </div>
+        <div class="mark-tile">
+          <div class="mt-visual"><img src="assets/logos/school-logo.png" alt="شعار المدرسة" style="max-height:56px"></div>
+          <b>شعار المدرسة</b>
+          <i>مدارس الريان الأهلية العالمية</i>
+        </div>
+        <div class="mark-tile">
+          <div class="mt-visual"><img src="assets/logos/emblem-sa.svg" alt="شعار المملكة"></div>
+          <b>شعار المملكة</b>
+          <i>المملكة العربية السعودية</i>
+        </div>
+        <div class="mark-tile">
+          <div class="mt-visual"><img src="assets/logos/moe.svg" alt="شعار وزارة التعليم"></div>
+          <b>شعار الوزارة</b>
+          <i>وزارة التعليم</i>
+        </div>
+      </div>
+
+      <div class="grid mt-16 an" style="grid-template-columns:1.15fr .85fr;gap:14px">
+        <div class="bb-card">
+          <h4>النظام اللوني</h4>
+          <div class="palette">
+            <span><b style="background:#006C35"></b><i>006C35</i></span>
+            <span><b style="background:#04301F"></b><i>04301F</i></span>
+            <span><b style="background:#C09A3E"></b><i>C09A3E</i></span>
+            <span><b style="background:#E4C983"></b><i>E4C983</i></span>
+            <span><b style="background:#FAF6ED"></b><i>FAF6ED</i></span>
+          </div>
+        </div>
+        <div class="bb-card">
+          <h4>الخطوط</h4>
+          <div class="fonts-demo">
+            <div class="fd-row">
+              <span>REEM KUFI · العناوين</span>
+              <b class="kufi" style="font-size:28px">الإتقان أولًا</b>
+            </div>
+            <div class="fd-row">
+              <span>IBM PLEX SANS ARABIC · النصوص</span>
+              <b style="font-size:16px;font-weight:400">قياسٌ دقيق وتدريبٌ مستمر</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 · OBJECTIVES ================= -->
+<section class="slide" data-chrome data-sec="03 · الأهداف والمؤشرات">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">ما نريد تحقيقه</span>
+        <h2 class="sh">خمسة أهداف… بأرقام لا تُقبل التأويل</h2>
+        <p class="lead">كل هدف مرتبط بمؤشر قابل للقياس ومصدر بيانات محدد وتاريخ إنجاز، ويُراجع أسبوعيًا في اجتماع المبادرة.</p>
+      </div>
+
+      <div class="grid g5 mt-20 an" style="gap:11px">
+        <div class="obj">
+          <span class="obj-n">01</span>
+          <div class="obj-v num">85<small>%</small></div>
+          <h4>رفع الإتقان</h4>
+          <p>متوسط التمكن في الرياضيات من 52.6% إلى 85% فأعلى.</p>
+          <span class="obj-tag">المصدر: التقويم البعدي</span>
+        </div>
+        <div class="obj">
+          <span class="obj-n">02</span>
+          <div class="obj-v num">30<small>%</small></div>
+          <h4>المستوى المتقدم</h4>
+          <p>مضاعفة نسبة الطلاب في المستوى المتقدم من 12% إلى 30%.</p>
+          <span class="obj-tag">المصدر: بطاقة الأداء</span>
+        </div>
+        <div class="obj">
+          <span class="obj-n">03</span>
+          <div class="obj-v num">100<small>%</small></div>
+          <h4>تغطية المهارات</h4>
+          <p>تغطية كاملة لمهارات الإطار المرجعي في المواد الثلاث.</p>
+          <span class="obj-tag">المصدر: خريطة المهارات</span>
+        </div>
+        <div class="obj">
+          <span class="obj-n">04</span>
+          <div class="obj-v num">80<small>%</small></div>
+          <h4>مشاركة الأسرة</h4>
+          <p>وصول تفاعل أولياء الأمور مع التقارير الأسبوعية إلى 80%.</p>
+          <span class="obj-tag">المصدر: سجل التواصل</span>
+        </div>
+        <div class="obj">
+          <span class="obj-n">05</span>
+          <div class="obj-v num">3<small>×</small></div>
+          <h4>محاكاة واقعية</h4>
+          <p>ثلاث تجارب محاكية كاملة بمواصفات الاختبار الوطني خلال الفصل.</p>
+          <span class="obj-tag">المصدر: نتائج المحاكاة</span>
+        </div>
+      </div>
+
+      <div class="obj-note an">
+        <svg><use href="#ic-check"/></svg>
+        <span><b>قاعدة المبادرة:</b> لا يُغلق أي هدف إلا بدليل — نتيجة رقمية، أو شاهد ميداني موثّق، أو محضر مراجعة.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 · OPERATING MODEL ================= -->
+<section class="slide dark" data-chrome data-sec="04 · نموذج التشغيل">
+  <div class="glow" style="width:620px;height:620px;background:rgba(18,121,90,.20);bottom:-320px;right:-160px"></div>
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">نموذج التشغيل</span>
+        <h2 class="sh">خمسة محاور… تدور حول الطالب</h2>
+        <p class="lead">ليست أنشطة متفرقة، بل نظام مغلق: كل محور يُنتج بيانات تُغذّي المحور الذي يليه.</p>
+      </div>
+
+      <div class="spine mt-24 an">
+        <div class="spine-line"></div>
+        <div class="axis">
+          <div class="axis-n">1</div>
+          <h4>التشخيص</h4>
+          <p>قياس قبلي وتحليل أخطاء شائعة</p>
+        </div>
+        <div class="axis">
+          <div class="axis-n">2</div>
+          <h4>التدريس</h4>
+          <p>تدريس متمايز مرتبط بالمعيار</p>
+        </div>
+        <div class="axis">
+          <div class="axis-n">3</div>
+          <h4>التدريب</h4>
+          <p>جرعة يومية وبنك أسئلة مقنّن</p>
+        </div>
+        <div class="axis">
+          <div class="axis-n">4</div>
+          <h4>المحاكاة</h4>
+          <p>اختبارات تحاكي نافس بمواصفاته</p>
+        </div>
+        <div class="axis">
+          <div class="axis-n">5</div>
+          <h4>التحفيز</h4>
+          <p>مكافأة الجهد والتقدّم لا الدرجة</p>
+        </div>
+      </div>
+
+      <div class="loop an">
+        <span class="loop-i">↻</span>
+        <span>حلقة تحسّن مستمر: <b>قياس → تحليل → تدخّل → إعادة قياس</b> كل أسبوعين، مع توثيق رقمي كامل.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 · DIAGNOSIS ================= -->
+<section class="slide" data-chrome data-sec="04 · المحور الأول: التشخيص">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">المحور 1</span>
+        <h2 class="sh">لا تدريس قبل تشخيص… ولا تشخيص بلا خريطة</h2>
+      </div>
+
+      <div class="diag mt-16 an">
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">1</div>
+            <div><h4>تشخيص قبلي مقنّن — الأسبوع صفر</h4>
+              <p>اختبار قصير يغطي المهارات القبلية الحرجة: الإشارات، عزل المتغير، التمثيل الإحداثي، الميل.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-n">2</div>
+            <div><h4>تشخيص تكويني لحظي — كل حصة</h4>
+              <p>تذكرة خروج من 3 أسئلة عبر نموذج سحابي أو QR، تُرصد آليًا وتُغذّي لوحة المتابعة.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-n">3</div>
+            <div><h4>تشخيص بعدي كل أسبوعين</h4>
+              <p>اختبار 10 أسئلة على مهارات الأسبوع، ومقارنة مباشرة بالقياس القبلي لقياس مقدار التقدّم.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-n">4</div>
+            <div><h4>بطاقة تشخيص لكل طالب</h4>
+              <p>ثلاثة مستويات: إتقان / تمكين / علاج مكثّف، مع مسار تدخّل مختلف لكل مستوى.</p></div>
+          </div>
+        </div>
+
+        <div class="heat">
+          <h4>الفاقد القبلي — أبرز المهارات الحرجة</h4>
+          <div class="heat-bars">
+            <div class="heat-row"><span>قواعد الإشارات في الضرب والقسمة</span><div class="heat-bar hb-1" style="width:52%">52%</div></div>
+            <div class="heat-row"><span>عزل المتغير في معادلة متعددة الخطوات</span><div class="heat-bar hb-2" style="width:58%">58%</div></div>
+            <div class="heat-row"><span>التمثيل البياني وقراءة الأزواج المرتبة</span><div class="heat-bar hb-3" style="width:64%">64%</div></div>
+            <div class="heat-row"><span>مفهوم الميل ومعدل التغير</span><div class="heat-bar hb-1" style="width:50%">50%</div></div>
+            <div class="heat-row"><span>إشارات التباين وقلبها عند الضرب بسالب</span><div class="heat-bar hb-2" style="width:47%">47%</div></div>
+          </div>
+          <p class="heat-note">الأرقام تمثّل نسبة الإتقان القبلي (كلما قلّت النسبة اتسعت الفجوة) — المصدر: التقويم التشخيصي لمادة الرياضيات 3م.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 · SKILLS MAP ================= -->
+<section class="slide" data-chrome data-sec="04 · خريطة مهارات نافس">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">الإطار المرجعي</span>
+        <h2 class="sh">24 مهارة… نعرف موقع كل طالب منها</h2>
+        <p class="lead">مهارات الرياضيات في نافس موزّعة على أربعة مجالات؛ نُحوّلها إلى خريطة إتقان فردية تُلوّن بالأخضر عند التمكّن.</p>
+      </div>
+
+      <div class="grid g4 mt-16 an" style="gap:11px;align-items:stretch">
+        <div class="dom">
+          <div class="dom-h"><span class="dom-i">01</span><h4>العدد والعمليات</h4></div>
+          <div class="chips">
+            <span>الأعداد الصحيحة والعمليات عليها</span>
+            <span>الأعداد الحقيقية والجذور</span>
+            <span>القوى والأسس</span>
+            <span>النسبة المئوية والتناسب</span>
+            <span>المتتابعات الحسابية</span>
+          </div>
+        </div>
+        <div class="dom">
+          <div class="dom-h"><span class="dom-i">02</span><h4>الجبر</h4></div>
+          <div class="chips">
+            <span>الدالة الخطية والتربيعية</span>
+            <span>العبارة الجبرية والعمليات عليها</span>
+            <span>تحليل العبارة إلى عواملها</span>
+            <span>حل المعادلة الخطية والتربيعية</span>
+            <span class="hot">حل نظام معادلتين</span>
+            <span>حل المتباينات وتمثيلها</span>
+          </div>
+        </div>
+        <div class="dom">
+          <div class="dom-h"><span class="dom-i">03</span><h4>الهندسة والقياس</h4></div>
+          <div class="chips">
+            <span>الأشكال الثلاثية والرباعية</span>
+            <span>نظرية فيثاغورس</span>
+            <span>التطابق والتشابه</span>
+            <span>ميل المستقيم</span>
+            <span>التحويلات الهندسية</span>
+            <span>المحيط والمساحة والحجم</span>
+            <span>العلاقات بين الزوايا</span>
+          </div>
+        </div>
+        <div class="dom">
+          <div class="dom-h"><span class="dom-i">04</span><h4>الإحصاء والاحتمال</h4></div>
+          <div class="chips">
+            <span>الاحتمال البسيط</span>
+            <span>مقاييس النزعة المركزية</span>
+            <span>مقاييس التشتت</span>
+            <span>التباديل والتوافيق</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-target"/></svg>
+        <span><b>بؤرة الفصل الحالي:</b> «حل نظام معادلتين» هو الجسر بين الجبر والهندسة في نافس — وهو محور الفصل الخامس كاملًا.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 · CURRICULUM MAP ================= -->
+<section class="slide" data-chrome data-sec="04 · خريطة المنهج">
+  <div class="pad">
+    <div class="s-body top">
+      <div class="an"><span class="kicker">من المنهج إلى المهارة</span>
+        <h2 class="sh" style="font-size:27px">20 حصة… كلها تخدم مهارة في نافس</h2>
+      </div>
+
+      <div class="tbl-wrap mt-16 an">
+        <table class="cm">
+          <thead>
+            <tr>
+              <th style="width:26%">الدرس / الوحدة</th>
+              <th style="width:8%;text-align:center">الحصص</th>
+              <th style="width:38%">مهارة نافس المستهدفة</th>
+              <th style="width:28%">استراتيجية التدريس والشاهد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>تهيئة الفصل الخامس</b> واستكشاف الحل</td>
+              <td class="n">1</td>
+              <td>المهارات القبلية: حل معادلة، التمثيل الإحداثي</td>
+              <td>لعبة تشخيصية · خريطة فاقد</td>
+            </tr>
+            <tr>
+              <td><b>5-1</b> الحل البيانيًا</td>
+              <td class="n">3</td>
+              <td>حل نظام معادلتين بيانيًا · الميل والمقطع · الحالات الخاصة</td>
+              <td>جيوجبرا · نمذجة بصرية</td>
+            </tr>
+            <tr>
+              <td><b>5-2</b> الحل بالتعويض</td>
+              <td class="n">4</td>
+              <td>عزل المتغير · الحالات الخاصة جبريًا · صياغة مسائل</td>
+              <td>نمذجة خطوات · تدريب الأقران</td>
+            </tr>
+            <tr>
+              <td><b>5-3</b> الحذف بالجمع أو الطرح</td>
+              <td class="n">3</td>
+              <td>المعاملات المتعاكسة والمتساوية · اختيار المعامل</td>
+              <td>فصل مقلوب · محطات تعليمية</td>
+            </tr>
+            <tr>
+              <td><b>5-4</b> الحذف بالضرب</td>
+              <td class="n">3</td>
+              <td>توليد معاملات متعاكسة · الحالات الخاصة والتطبيقات</td>
+              <td>طاولة مستديرة · بطاقات حل</td>
+            </tr>
+            <tr>
+              <td><b>5-5</b> تطبيقات على الأنظمة</td>
+              <td class="n">4</td>
+              <td>الترجمة اللفظية · الحركة والخلائط · اختيار الطريقة الأنسب</td>
+              <td>حل مشكلات · عروض طلابية</td>
+            </tr>
+            <tr>
+              <td><b>المراجعة والاختبار التراكمي</b></td>
+              <td class="n">2</td>
+              <td>تكامل المهارات + محاكاة نافس</td>
+              <td>اختبار محاكي · تحليل أخطاء</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td>المجموع</td><td class="n">20</td><td colspan="2">تغطية كاملة للفصل الخامس + مهارات نافس المرتبطة به</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-check"/></svg>
+        <span><b>قاعدة التغطية:</b> لا تُدرَّس حصة دون ربطها بمهارة محددة في الإطار المرجعي — وكل درس ينتهي بجرعة نافس وتذكرة خروج تُرصد آليًا.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 · TRAINING ================= -->
+<section class="slide" data-chrome data-sec="04 · المحور الثالث: التدريب">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">المحور 3</span>
+        <h2 class="sh">جرعة نافس اليومية… 10 دقائق تصنع الفرق</h2>
+        <p class="lead">تدريب قصير ومتكرر أفضل من مراجعة طويلة متأخرة: ثلاثة أسئلة في بداية كل حصة، بترتيب متدرّج في مستوى الطلب.</p>
+      </div>
+
+      <div class="grid mt-16 an" style="grid-template-columns:.62fr 1.38fr;gap:14px;align-items:stretch">
+        <div class="dose-card">
+          <span class="dc-t">بطاقة الجرعة اليومية</span>
+          <div class="dc-rows">
+            <div><b>س1</b><span>استرجاع سريع — 30 ثانية</span></div>
+            <div><b>س2</b><span>تطبيق مباشر — دقيقتان</span></div>
+            <div><b>س3</b><span>تحدٍّ مركّب — 3 دقائق</span></div>
+          </div>
+          <div class="dc-foot">التصحيح فوري · الرصد آلي · التغذية الراجعة في نفس الحصة</div>
+        </div>
+
+        <div class="dose">
+          <div class="dose-c">
+            <span class="t">بنك الأسئلة</span>
+            <div class="numline"><b>200</b><i>سؤال مقنّن</i></div>
+            <h4>مصنّف بالمهارة ومستوى الطلب</h4>
+            <p>10 أسئلة لكل درس من دروس الفصل الخامس، مع مفتاح إجابة وتحليل خطأ شائع لكل سؤال.</p>
+          </div>
+          <div class="dose-c">
+            <span class="t">الملف الشخصي</span>
+            <div class="numline"><b>1</b><i>ملف لكل طالب</i></div>
+            <h4>بطاقة إتقان مرئية</h4>
+            <p>تُلوَّن المهارات بالأخضر عند التمكّن، وبالذهبي عند الحاجة لتدريب، وبالأحمر عند التدخل الفوري.</p>
+          </div>
+          <div class="dose-c">
+            <span class="t">التكرار المتباعد</span>
+            <div class="numline"><b>1 · 3 · 7</b><i>أيام</i></div>
+            <h4>تثبيت طويل المدى</h4>
+            <p>كل مهارة تعود في اليوم التالي، ثم بعد ثلاثة أيام، ثم بعد أسبوع — قبل أن تُنسى.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-bolt"/></svg>
+        <span><b>الأثر المتوقع:</b> 10 دقائق × 20 حصة = أكثر من 3 ساعات تدريب مقنّن إضافي لكل طالب، دون أي عبء على الجدول الدراسي.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 · SIMULATION ================= -->
+<section class="slide" data-chrome data-sec="04 · المحور الرابع: المحاكاة">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">المحور 4</span>
+        <h2 class="sh">ثلاث تجارب محاكية… تُزيل رهبة الاختبار</h2>
+        <p class="lead">اختبارات تُطابق مواصفات نافس في شكل الورقة وزمنها وتوزيع المهارات، وتُصحَّح وفق نفس منطق التحليل.</p>
+      </div>
+
+      <div class="sim mt-16 an">
+        <div class="sim-c">
+          <span class="w">الأسبوع 6</span>
+          <h4>المحاكاة التشخيصية</h4>
+          <p>قياس خط الأساس بعد إنهاء 5-1 و5-2، وتحديد الفجوات قبل الدخول في الحذف والتطبيقات.</p>
+        </div>
+        <div class="sim-c">
+          <span class="w">الأسبوع 11</span>
+          <h4>المحاكاة التمكينية</h4>
+          <p>اختبار كامل بعد تغطية الفصل، مع تحليل زمن الاستجابة لكل سؤال ومقارنته بالزمن المعياري.</p>
+        </div>
+        <div class="sim-c">
+          <span class="w">الأسبوع 15</span>
+          <h4>المحاكاة النهائية</h4>
+          <p>اختبار شامل بمواصفات نافس، يليه تدخّل مركّز على المهارات الأقل إتقانًا قبل الاختبار الوطني.</p>
+        </div>
+      </div>
+
+      <div class="cycle an">
+        <span class="cyc"><b>1</b> تطبيق بمواصفات نافس</span>
+        <span class="cyc-a">←</span>
+        <span class="cyc"><b>2</b> تحليل الأخطاء بالمهارة</span>
+        <span class="cyc-a">←</span>
+        <span class="cyc"><b>3</b> جلسة معالجة مركّزة</span>
+        <span class="cyc-a">←</span>
+        <span class="cyc"><b>4</b> إعادة قياس مصغّرة</span>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-chart"/></svg>
+        <span><b>مخرج كل محاكاة:</b> تقرير من صفحتين — أداء الصف، أضعف ثلاث مهارات، وقائمة الطلاب المستهدفين بخطة علاج.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 · ENGAGEMENT ================= -->
+<section class="slide" data-chrome data-sec="04 · المحور الخامس: التحفيز">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">المحور 5</span>
+        <h2 class="sh">نُكافئ الجهد… لا الدرجة</h2>
+        <p class="lead">الطالب الذي انتقل من 40% إلى 60% يستحق تكريمًا أكثر من المتفوق الذي بقي مكانه — هكذا نصنع دافعية مستدامة.</p>
+      </div>
+
+      <div class="eng mt-16 an">
+        <div class="eng-c">
+          <svg><use href="#ic-star"/></svg>
+          <div><h4>لوحة الشرف الأسبوعية</h4>
+            <p>تُعلَّق في ممر الصف الثالث المتوسط، وتُحدَّث كل يوم خميس بأسماء أصحاب أعلى تقدّم لا أعلى درجة.</p></div>
+        </div>
+        <div class="eng-c">
+          <svg><use href="#ic-bolt"/></svg>
+          <div><h4>نظام النقاط والشارات</h4>
+            <p>10 نقاط لكل جرعة يومية مكتملة، وشارة ذهبية عند إتقان مهارة، ووسام «سفير نافس» نهاية الفصل.</p></div>
+        </div>
+        <div class="eng-c">
+          <svg><use href="#ic-target"/></svg>
+          <div><h4>بطاقة «هدفي القادم»</h4>
+            <p>لكل طالب هدف شخصي مكتوب على بطاقة أمامه، يُراجع كل أسبوعين بنسبة تقدّم مرئية.</p></div>
+        </div>
+        <div class="eng-c">
+          <svg><use href="#ic-users"/></svg>
+          <div><h4>مجالس طلابية للشرح</h4>
+            <p>الطالب المتمكّن يشرح لزميله؛ أثر التعلّم بالأقران مضاعف، ويرفع ثقة الطرفين معًا.</p></div>
+        </div>
+      </div>
+
+      <div class="parent-band an">
+        <span><b>مسار الأسرة:</b> رسالة أسبوعية مختصرة + تقرير شهري + مجلس أولياء أمور في الأسبوع الرابع من كل شهر.</span>
+        <span class="pill gold">هدف الوصول: 80%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 15 · TIMELINE ================= -->
+<section class="slide" data-chrome data-sec="05 · الخطة الزمنية">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">الخطة الزمنية</span>
+        <h2 class="sh" style="font-size:27px">16 أسبوعًا… لا أسبوع بلا هدف</h2>
+      </div>
+
+      <div class="gantt mt-16 an">
+        <div></div>
+        <div class="weeks">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+          <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+        </div>
+
+        <div class="gl"><b>١ · التشخيص والتهيئة</b><i>قياس قبلي · خريطة فاقد</i></div>
+        <div class="track"><span class="barx b1" style="inset-inline-start:0%;width:12.5%">تهيئة</span></div>
+
+        <div class="gl"><b>٢ · تدريس الفصل الخامس</b><i>20 حصة</i></div>
+        <div class="track"><span class="barx b1" style="inset-inline-start:6.25%;width:43.75%">أنظمة المعادلات الخطية</span></div>
+
+        <div class="gl"><b>٣ · جرعة نافس اليومية</b><i>3 أسئلة / حصة</i></div>
+        <div class="track"><span class="barx b2" style="inset-inline-start:6.25%;width:87.5%">تدريب مقنّن مستمر</span></div>
+
+        <div class="gl"><b>٤ · المحاكاة الوطنية</b><i>ثلاث محطات</i></div>
+        <div class="track">
+          <span class="barx b3" style="inset-inline-start:31.25%;width:6.25%">م1</span>
+          <span class="barx b3" style="inset-inline-start:62.5%;width:6.25%">م2</span>
+          <span class="barx b3" style="inset-inline-start:87.5%;width:6.25%">م3</span>
+        </div>
+
+        <div class="gl"><b>٥ · التحفيز والمشاركة</b><i>طلاب · أسر</i></div>
+        <div class="track"><span class="barx b2" style="inset-inline-start:6.25%;width:87.5%">لوحة شرف · رسائل أسبوعية</span></div>
+
+        <div class="gl"><b>٦ · القياس والتقارير</b><i>كل أسبوعين</i></div>
+        <div class="track"><span class="barx b1" style="inset-inline-start:12.5%;width:81.25%">اختبار بعدي · تقرير تقدّم</span></div>
+
+        <div class="gl"><b>٧ · التطوير المهني</b><i>ورشتان</i></div>
+        <div class="track">
+          <span class="barx b4" style="inset-inline-start:0%;width:18.75%">تخطيط</span>
+          <span class="barx b4" style="inset-inline-start:50%;width:6.25%">تحليل</span>
+        </div>
+
+        <div class="gl"><b>٨ · التوثيق والاستدامة</b><i>ختام العام</i></div>
+        <div class="track"><span class="barx b1" style="inset-inline-start:81.25%;width:18.75%">أرشفة · خطة 1449</span></div>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-calendar"/></svg>
+        <span><b>نقطة تحكّم كل أسبوعين:</b> اجتماع 20 دقيقة — مراجعة المؤشرات، إقرار التدخل، وتحديث لوحة المتابعة.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 · KPI ================= -->
+<section class="slide" data-chrome data-sec="05 · لوحة المؤشرات">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">لوحة المؤشرات</span>
+        <h2 class="sh" style="font-size:27px">ستة مؤشرات… تُقرأ في ثلاثين ثانية</h2>
+      </div>
+
+      <div class="kpi mt-16 an">
+        <div class="kpi-c">
+          <div class="kpi-h"><b>نسبة الإتقان في الرياضيات</b><span class="num">85%</span></div>
+          <div class="kbar"><i style="width:85%"></i><u style="inset-inline-start:52.6%"></u></div>
+          <div class="kpi-l"><span>خط الأساس 52.6%</span><span>الهدف 85%</span></div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-h"><b>الطلاب في المستوى المتقدم</b><span class="num">30%</span></div>
+          <div class="kbar"><i style="width:30%"></i><u style="inset-inline-start:12%"></u></div>
+          <div class="kpi-l"><span>خط الأساس 12%</span><span>الهدف 30%</span></div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-h"><b>تغطية المهارات المرجعية</b><span class="num">100%</span></div>
+          <div class="kbar"><i style="width:100%"></i><u style="inset-inline-start:100%"></u></div>
+          <div class="kpi-l"><span>بداية الفصل</span><span>نهاية الفصل</span></div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-h"><b>الالتزام بالجرعة اليومية</b><span class="num">95%</span></div>
+          <div class="kbar"><i style="width:95%"></i><u style="inset-inline-start:95%"></u></div>
+          <div class="kpi-l"><span>حضور الحصص</span><span>تنفيذ التدريب</span></div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-h"><b>مشاركة أولياء الأمور</b><span class="num">80%</span></div>
+          <div class="kbar"><i style="width:80%"></i><u style="inset-inline-start:80%"></u></div>
+          <div class="kpi-l"><span>تفاعل التقارير</span><span>الهدف 80%</span></div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-h"><b>التحسّن بين المحاكاة الأولى والثالثة</b><span class="num">+12</span></div>
+          <div class="kbar"><i style="width:72%"></i><u style="inset-inline-start:72%"></u></div>
+          <div class="kpi-l"><span>المحاكاة 1</span><span>المحاكاة 3</span></div>
+        </div>
+      </div>
+
+      <div class="obj-note an" style="margin-top:12px">
+        <svg><use href="#ic-chart"/></svg>
+        <span><b>مصادر البيانات:</b> التقويم التشخيصي، نماذج التصحيح الإلكتروني، سجل التواصل مع الأسر، ومحاضر اجتماعات المبادرة.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 17 · RACI ================= -->
+<section class="slide" data-chrome data-sec="05 · الأدوار والمسؤوليات">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">الأدوار</span>
+        <h2 class="sh" style="font-size:27px">من يفعل ماذا… ومن يُحاسَب على ماذا</h2>
+      </div>
+
+      <div class="tbl-wrap mt-16 an">
+        <table class="raci">
+          <thead>
+            <tr>
+              <th style="width:32%">النشاط</th>
+              <th>قائد المدرسة</th>
+              <th>المشرف التربوي</th>
+              <th>معلم المادة</th>
+              <th>منسّق المبادرة</th>
+              <th>ولي الأمر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>اعتماد خطة المبادرة وميزانيتها</td><td><span class="role r-a">أ</span></td><td><span class="role r-c">ش</span></td><td><span class="role r-i">إ</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-i">إ</span></td></tr>
+            <tr><td>تنفيذ التقويم القبلي وتحليل الفاقد</td><td><span class="role r-i">إ</span></td><td><span class="role r-c">ش</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-i">—</span></td></tr>
+            <tr><td>تدريس الفصل الخامس بخطة متمايزة</td><td><span class="role r-i">إ</span></td><td><span class="role r-c">ش</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-c">ش</span></td><td><span class="role r-i">—</span></td></tr>
+            <tr><td>تشغيل بنك الأسئلة والجرعة اليومية</td><td><span class="role r-i">إ</span></td><td><span class="role r-i">إ</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-i">—</span></td></tr>
+            <tr><td>تنفيذ تجارب المحاكاة الثلاث</td><td><span class="role r-c">ش</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-i">إ</span></td></tr>
+            <tr><td>متابعة الطلاب المتأخرين</td><td><span class="role r-c">ش</span></td><td><span class="role r-i">إ</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-r">ت</span></td></tr>
+            <tr><td>التواصل الأسبوعي مع الأسر</td><td><span class="role r-i">إ</span></td><td><span class="role r-i">—</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-a">أ</span></td><td><span class="role r-c">ش</span></td></tr>
+            <tr><td>التوثيق ورفع التقرير الختامي</td><td><span class="role r-a">أ</span></td><td><span class="role r-c">ش</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-r">ت</span></td><td><span class="role r-i">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cycle an" style="margin-top:12px">
+        <span class="pill"><b>أ</b> مسؤول التنفيذ</span>
+        <span class="pill"><b>ش</b> مشرف ومراجع</span>
+        <span class="pill"><b>ت</b> تنفيذ مساند</span>
+        <span class="pill"><b>إ</b> يُبلَّغ ويُستشار</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 18 · BUDGET ================= -->
+<section class="slide" data-chrome data-sec="05 · الميزانية">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">الميزانية التقديرية</span>
+        <h2 class="sh" style="font-size:27px">28 ألف ريال… تعود بأضعافها في السمعة والنتيجة</h2>
+      </div>
+
+      <div class="grid mt-16 an" style="grid-template-columns:1.35fr .65fr;gap:14px;align-items:stretch">
+        <div class="tbl-wrap">
+          <table class="bud">
+            <thead>
+              <tr><th style="width:40%">البند</th><th>الوصف</th><th style="width:18%;text-align:left">التكلفة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>طباعة بنوك الأسئلة والمحاكاة</td><td class="mut">200 سؤال · 3 نماذج محاكاة</td><td class="amt">6,000</td></tr>
+              <tr><td>منصة التصحيح والتحليل الإلكتروني</td><td class="mut">اشتراك سنوي · 3 صفوف</td><td class="amt">8,000</td></tr>
+              <tr><td>جوائز ومحفزات الطلاب</td><td class="mut">شارات · شهادات · وسام نهاية الفصل</td><td class="amt">5,000</td></tr>
+              <tr><td>تدريب المعلمين</td><td class="mut">ورشتا التخطيط والتحليل</td><td class="amt">4,000</td></tr>
+              <tr><td>مواد التواصل مع الأسر</td><td class="mut">نشرات · رسائل · مجلس أولياء الأمور</td><td class="amt">2,000</td></tr>
+              <tr><td>احتياطي طوارئ</td><td class="mut">5% من إجمالي الميزانية</td><td class="amt">3,000</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="2">الإجمالي التقديري</td><td class="amt">28,000</td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="dose-card">
+          <span class="dc-t">كفاءة الإنفاق</span>
+          <div class="numline" style="margin:10px 0 2px"><b style="color:#FBF6E9;font-size:34px" class="num">155</b><i style="color:rgba(244,239,227,.55)">ريالًا / طالب</i></div>
+          <p style="font-size:9.6px;line-height:1.65;color:rgba(244,239,227,.66);position:relative;z-index:2">
+            على افتراض 180 طالبًا في الصفوف المستهدفة — أي أقل من تكلفة درس خصوصي واحد لكل طالب.
+          </p>
+          <div class="dc-rows" style="margin-top:10px">
+            <div><b>٪</b><span>68% مواد وقياس</span></div>
+            <div><b>٪</b><span>18% تحفيز الطلاب</span></div>
+            <div><b>٪</b><span>14% تدريب وتواصل</span></div>
+          </div>
+          <div class="dc-foot">البنود قابلة للتعديل بحسب اعتماد المدرسة والمصادر المتاحة.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 19 · RISKS ================= -->
+<section class="slide" data-chrome data-sec="06 · إدارة المخاطر">
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">إدارة المخاطر</span>
+        <h2 class="sh" style="font-size:27px">كل مخاطرة… لها إجراء جاهز مسبقًا</h2>
+        <p class="lead">لا ننتظر حدوث المشكلة لنفكّر فيها؛ نُثبّت الإجراء المضاد قبل بداية التنفيذ.</p>
+      </div>
+
+      <div class="grid mt-12 an" style="gap:8px">
+        <div class="risk">
+          <div><h4>ضغط الجدول الدراسي وسحب حصص المادة</h4><p>تقلّص زمن تنفيذ الخطة داخل الفصل.</p></div>
+          <span class="lvl rk-h">مرتفع</span>
+          <div><h4>الإجراء المضاد</h4><p>دمج الجرعة اليومية في أول 10 دقائق من الحصة، وتثبيت حصص الدعم قبل توزيع الجدول.</p></div>
+        </div>
+        <div class="risk">
+          <div><h4>غياب الطلاب المتكرر</h4><p>فقدان أثر التدخل لدى الفئة المستهدفة.</p></div>
+          <span class="lvl rk-h">مرتفع</span>
+          <div><h4>الإجراء المضاد</h4><p>متابعة أسبوعية مع ولي الأمر، وبديل رقمي قصير يُنجَز خارج المدرسة.</p></div>
+        </div>
+        <div class="risk">
+          <div><h4>انخفاض دافعية الطلاب</h4><p>تراجع الالتزام بالجرعة اليومية.</p></div>
+          <span class="lvl rk-m">متوسط</span>
+          <div><h4>الإجراء المضاد</h4><p>نظام نقاط وشارات، وتكريم التقدّم لا الدرجة، وإشراك الطلاب في اختيار الأسئلة.</p></div>
+        </div>
+        <div class="risk">
+          <div><h4>تفاوت جودة التصحيح بين المعلمين</h4><p>بيانات غير دقيقة تُضلّل القرار.</p></div>
+          <span class="lvl rk-m">متوسط</span>
+          <div><h4>الإجراء المضاد</h4><p>نموذج تصحيح موحّد + مراجعة عيّنة 10% أسبوعيًا من قِبل منسّق المبادرة.</p></div>
+        </div>
+        <div class="risk">
+          <div><h4>انقطاع التقنية أو منصة التصحيح</h4><p>توقف الرصد الآلي للبيانات.</p></div>
+          <span class="lvl rk-m">متوسط</span>
+          <div><h4>الإجراء المضاد</h4><p>نسخة ورقية احتياطية لكل نموذج، وتفريغ يدوي في نفس اليوم.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 20 · ROADMAP ================= -->
+<section class="slide dark" data-chrome data-sec="06 · الاستدامة">
+  <div class="glow" style="width:560px;height:560px;background:rgba(192,154,62,.10);top:-220px;right:-140px"></div>
+  <div class="pad">
+    <div class="s-body">
+      <div class="an"><span class="kicker">ما بعد العام الأول</span>
+        <h2 class="sh" style="font-size:27px">نافس⁺ مشروع… لا حملة موسمية</h2>
+        <p class="lead">ثلاث سنوات تنقل المبادرة من مبادرة صفية إلى نظام مدرسي كامل، ثم إلى نموذج يُشارَك مع مدارس أخرى.</p>
+      </div>
+
+      <div class="road mt-20 an">
+        <div class="road-c">
+          <span class="yr">1448 هـ</span>
+          <span class="st">التأسيس</span>
+          <h4>نظام الصف الواحد</h4>
+          <p>تثبيت الجرعة اليومية وبنك الأسئلة والمحاكاة في الصف الثالث المتوسط، وبناء قاعدة الأدلة الأولى.</p>
+        </div>
+        <div class="road-c">
+          <span class="yr">1449 هـ</span>
+          <span class="st">التوسّع</span>
+          <h4>نظام المدرسة</h4>
+          <p>تعميم النموذج على الصفوف المستهدفة الثلاثة، وربط البيانات بلوحة أداء مدرسية واحدة.</p>
+        </div>
+        <div class="road-c">
+          <span class="yr">1450 هـ</span>
+          <span class="st">الريادة</span>
+          <h4>نموذج يُشارَك</h4>
+          <p>توثيق التجربة كدليل تشغيلي، ومشاركتها في ملتقى تعليمي، واستقبال مدارس للزيارة الميدانية.</p>
+        </div>
+      </div>
+
+      <div class="loop an">
+        <span class="loop-i">→</span>
+        <span>مؤشر النجاح النهائي: <b>أن يُصبح «الإتقان» هو المعيار الافتراضي</b> في المدارس الريان — لا الاستثناء الذي نحتفل به.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 21 · CLOSING ================= -->
+<section class="slide dark closing">
+  <div class="cov-glow g1" style="opacity:.55"></div>
+  <div class="cl-top">
+    <div class="cov-brand">
+      <div class="cov-school-plate"><img src="assets/logos/school-mark.png" alt="شعار مدارس الريان الأهلية العالمية"></div>
+      <div class="cov-brand-txt">
+        <span class="ar">مدارس الريان الأهلية العالمية</span>
+        <span class="en">AL RAYAN INTERNATIONAL PRIVATE SCHOOLS</span>
+      </div>
+    </div>
+    <div class="gov-plate big">
+      <img class="emblem" src="assets/logos/emblem-sa.svg" alt="شعار المملكة العربية السعودية">
+      <img class="moe" src="assets/logos/moe.svg" alt="شعار وزارة التعليم">
+    </div>
+  </div>
+
+  <div class="cl-main">
+    <svg style="width:54px;height:54px;color:var(--gold-2);margin-bottom:8px"><use href="#mark"/></svg>
+    <h2 class="cl-title">درجتك في نافس…<br>بصمة في وطنك</h2>
+    <p class="cl-sub">مبادرة «نافس⁺» — من الإتقان… إلى التصدّر · العام الدراسي 1448هـ / 2026م</p>
+    <div class="cl-cta">
+      <a href="https://omar-salah-ahmed-abdulhamid.github.io/nafs-plus/exams/" target="_blank" rel="noopener">▶ ابدأ لعبة بنك الأسئلة — نافس+</a>
+    </div>
+  </div>
+
+  <div class="sign">
+    <div><span>معلم المادة</span><b>أ. صلاح أحمد عبد الحميد</b><i>إعداد وتنفيذ</i></div>
+    <div><span>المشرف التربوي</span><b>أ. سامح داود</b><i>متابعة واعتماد</i></div>
+    <div><span>قائد المدرسة</span><b>أ. رائد المزيني</b><i>اعتماد نهائي</i></div>
+  </div>
+</section>
+
+
+
+</div></div>
+
+<div id="ui">
+  <button id="prev" title="السابق">‹</button>
+  <span class="counter" id="counter">1 / 1</span>
+  <button id="next" title="التالي">›</button>
+  <button id="print" title="طباعة / PDF">⤓</button>
+  <button id="full" title="ملء الشاشة">⛶</button>
+</div>
+<div id="bar"></div>
+
+<script>
+const CHROME_TOP = `
+  <div class="s-top">
+    <div class="brandline">
+      <img class="school-mark" src="assets/logos/school-mark.png" alt="شعار مدارس الريان الأهلية العالمية">
+      <div class="brand-txt">
+        <span class="ar">مدارس الريان الأهلية العالمية</span>
+        <span class="en">Al Rayan International Schools</span>
+      </div>
+    </div>
+    <div class="s-chip">مبادرة نافس⁺ · 1448هـ</div>
+    <div class="official">
+      <div class="brand-txt" style="text-align:left">
+        <span class="ar" style="font-size:8.6px;font-weight:500">المملكة العربية السعودية</span>
+        <span class="ar" style="font-size:8.6px;color:#5C6A62">وزارة التعليم · تعليم المدينة المنورة</span>
+      </div>
+      <div class="gov-plate">
+        <img class="emblem" src="assets/logos/emblem-sa.svg" alt="شعار المملكة العربية السعودية">
+        <img class="moe" src="assets/logos/moe.svg" alt="شعار وزارة التعليم">
+      </div>
+    </div>
+  </div>`;
+
+const slides = [...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{
+  s.dataset.no = i+1;
+  if(s.hasAttribute('data-chrome')){
+    const pad = s.querySelector('.pad');
+    pad.insertAdjacentHTML('afterbegin', CHROME_TOP);
+    pad.insertAdjacentHTML('beforeend',
+      `<div class="s-foot"><span>${s.dataset.sec || 'مبادرة نافس⁺'}</span>
+       <span>مدارس الريان الأهلية العالمية — المدينة المنورة</span>
+       <span class="pg">${String(i+1).padStart(2,'0')}</span></div>`);
+  }
+});
+
+let cur = 0;
+const counter = document.getElementById('counter');
+const bar = document.getElementById('bar');
+function show(n){
+  cur = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((s,i)=>s.classList.toggle('on', i===cur));
+  counter.textContent = `${cur+1} / ${slides.length}`;
+  bar.style.width = ((cur+1)/slides.length*100)+'%';
+  if(history.replaceState) history.replaceState(null,'','#'+(cur+1));
+}
+function fit(){
+  const s = Math.min(window.innerWidth/1280, window.innerHeight/720)*0.96;
+  document.getElementById('deck').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+addEventListener('keydown', e=>{
+  if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+  else if(['ArrowRight','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key.toLowerCase()==='p'){window.print();}
+  else if(e.key.toLowerCase()==='f'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+});
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+document.getElementById('deck').addEventListener('click', e=>{
+  const r = e.currentTarget.getBoundingClientRect();
+  show((e.clientX - r.left) > r.width/2 ? cur-1 : cur+1);
+});
+const start = parseInt(location.hash.replace('#',''),10);
+show(Number.isFinite(start) ? start-1 : 0);
+</script>
+</body>
+</html>
+
+
+
